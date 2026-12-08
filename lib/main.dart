@@ -12,7 +12,7 @@ class DirectorioUsuariosApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colorScheme = ColorScheme.fromSeed(
-      seedColor: const Color(0xFF4F46A5),
+      seedColor: const Color(0xFF2855A6),
     );
 
     return MaterialApp(
@@ -21,22 +21,31 @@ class DirectorioUsuariosApp extends StatelessWidget {
       theme: ThemeData(
         useMaterial3: true,
         colorScheme: colorScheme,
-        appBarTheme: AppBarTheme(
-          backgroundColor: colorScheme.surface,
-          foregroundColor: colorScheme.onSurface,
+        scaffoldBackgroundColor: const Color(0xFFF2F5FA),
+        appBarTheme: const AppBarTheme(
+          backgroundColor: Color(0xFF173C78),
+          foregroundColor: Colors.white,
           centerTitle: false,
+          elevation: 0,
         ),
         cardTheme: CardThemeData(
+          color: Colors.white,
           elevation: 0,
-          color: colorScheme.surfaceContainerLow,
+          margin: const EdgeInsets.only(bottom: 12),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(16),
-            side: BorderSide(color: colorScheme.outlineVariant),
+            side: const BorderSide(color: Color(0xFFDCE4F0)),
           ),
         ),
-        bottomNavigationBarTheme: BottomNavigationBarThemeData(
-          selectedItemColor: colorScheme.primary,
-          unselectedItemColor: colorScheme.onSurfaceVariant,
+        bottomNavigationBarTheme: const BottomNavigationBarThemeData(
+          backgroundColor: Colors.white,
+          selectedItemColor: Color(0xFF2855A6),
+          unselectedItemColor: Color(0xFF53627A),
+          showUnselectedLabels: true,
+        ),
+        floatingActionButtonTheme: const FloatingActionButtonThemeData(
+          backgroundColor: Color(0xFF2855A6),
+          foregroundColor: Colors.white,
         ),
       ),
       home: const SplashScreen(),
