@@ -1,19 +1,85 @@
 import 'package:flutter/material.dart';
 
-class HomeScreen extends StatelessWidget {
+import '../models/user.dart';
+import '../services/user_service.dart';
+import '../widgets/user_card.dart';
+
+class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
 
   @override
+  State<HomeScreen> createState() => _HomeScreenState();
+}
+
+class _HomeScreenState extends State<HomeScreen> {
+  final _service = UserService();
+  late Future<List<User>> _users;
+
+  @override
+  void initState() {
+    super.initState();
+    _users = _service.fetchUsers();
+  }
+
+  void _retry() {
+    setState(() {
+      _users = _service.fetchUsers();
+    });
+  }
+
+  @override
   Widget build(BuildContext context) {
-    return ListView(
-      padding: const EdgeInsets.all(24),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          'Usuarios',
-          style: Theme.of(context).textTheme.headlineMedium,
+        Padding(
+          padding: const EdgeInsets.fromLTRB(24, 24, 24, 12),
+          child: Text(
+            'Usuarios',
+            style: Theme.of(context).textTheme.headlineMedium,
+          ),
         ),
-        const SizedBox(height: 8),
-        const Text('Aquí aparecerán los perfiles del directorio.'),
+        Expanded(
+          child: FutureBuilder<List<User>>(
+            future: _users,
+            builder: (context, snapshot) {
+              if (snapshot.connectionState == ConnectionState.waiting) {
+                return const Center(child: CircularProgressIndicator());
+              }
+
+              if (snapshot.hasError) {
+                return Center(
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      const Text('No se pudieron cargar los usuarios.'),
+                      TextButton(
+                        onPressed: _retry,
+                        child: const Text('Reintentar'),
+                      ),
+                    ],
+                  ),
+                );
+              }
+
+              final users = snapshot.data ?? const <User>[];
+
+              if (users.isEmpty) {
+                return const Center(
+                  child: Text('No hay usuarios disponibles.'),
+                );
+              }
+
+              return ListView.builder(
+                padding: const EdgeInsets.fromLTRB(16, 0, 16, 88),
+                itemCount: users.length,
+                itemBuilder: (context, index) {
+                  return UserCard(user: users[index]);
+                },
+              );
+            },
+          ),
+        ),
       ],
     );
   }
