@@ -3,9 +3,16 @@ import 'package:flutter/material.dart';
 import '../models/user.dart';
 
 class UserCard extends StatelessWidget {
-  const UserCard({super.key, required this.user});
+  const UserCard({
+    super.key,
+    required this.user,
+    this.isFavorite = false,
+    this.onToggleFavorite,
+  });
 
   final User user;
+  final bool isFavorite;
+  final VoidCallback? onToggleFavorite;
 
   @override
   Widget build(BuildContext context) {
@@ -39,6 +46,15 @@ class UserCard extends StatelessWidget {
                   Text(
                     fullName,
                     style: Theme.of(context).textTheme.titleMedium,
+                  ),
+                  IconButton(
+                    tooltip: isFavorite
+                        ? 'Quitar de favoritos'
+                        : 'Agregar a favoritos',
+                    icon: Icon(
+                      isFavorite ? Icons.favorite : Icons.favorite_border,
+                    ),
+                    onPressed: onToggleFavorite,
                   ),
                   const SizedBox(height: 4),
                   Text('Edad: ${user.age} años'),

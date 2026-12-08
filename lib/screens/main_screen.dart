@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-
+import '../models/user.dart';
 import 'home_screen.dart';
 import 'about_screen.dart';
 import 'favorites_screen.dart';
@@ -16,10 +16,28 @@ class _MainScreenState extends State<MainScreen> {
   static const _titles = ['Directorio de usuarios', 'Favoritos', 'Acerca de'];
 
 
-  static const _pages = [
-  HomeScreen(),
-  FavoritesScreen(),
-  AboutScreen(),
+final Map<int, User> _favorites = {};
+
+void _toggleFavorite(User user) {
+  setState(() {
+    if (_favorites.containsKey(user.id)) {
+      _favorites.remove(user.id);
+    } else {
+      _favorites[user.id] = user;
+    }
+  });
+}
+
+List<Widget> get _pages => [
+  HomeScreen(
+    favoriteIds: _favorites.keys.toSet(),
+    onToggleFavorite: _toggleFavorite,
+  ),
+  FavoritesScreen(
+    users: _favorites.values.toList(),
+    onRemoveFavorite: _toggleFavorite,
+  ),
+  const AboutScreen(),
 ];
 
   @override

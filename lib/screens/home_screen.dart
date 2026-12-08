@@ -5,7 +5,14 @@ import '../services/user_service.dart';
 import '../widgets/user_card.dart';
 
 class HomeScreen extends StatefulWidget {
-  const HomeScreen({super.key});
+  const HomeScreen({
+    super.key,
+    required this.favoriteIds,
+    required this.onToggleFavorite,
+  });
+
+  final Set<int> favoriteIds;
+  final ValueChanged<User> onToggleFavorite;
 
   @override
   State<HomeScreen> createState() => _HomeScreenState();
@@ -74,7 +81,13 @@ class _HomeScreenState extends State<HomeScreen> {
                 padding: const EdgeInsets.fromLTRB(16, 0, 16, 88),
                 itemCount: users.length,
                 itemBuilder: (context, index) {
-                  return UserCard(user: users[index]);
+                  final user = users[index];
+
+                  return UserCard(
+                    user: user,
+                    isFavorite: widget.favoriteIds.contains(user.id),
+                    onToggleFavorite: () => widget.onToggleFavorite(user),
+                  );
                 },
               );
             },
