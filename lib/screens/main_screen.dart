@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 
 import 'home_screen.dart';
-
+import 'about_screen.dart';
+import 'favorites_screen.dart';
 class MainScreen extends StatefulWidget {
   const MainScreen({super.key});
 
@@ -14,11 +15,12 @@ class _MainScreenState extends State<MainScreen> {
 
   static const _titles = ['Directorio de usuarios', 'Favoritos', 'Acerca de'];
 
+
   static const _pages = [
-    HomeScreen(),
-    Center(child: Text('Pantalla de favoritos')),
-    Center(child: Text('Acerca de la aplicación')),
-  ];
+  HomeScreen(),
+  FavoritesScreen(),
+  AboutScreen(),
+];
 
   @override
   Widget build(BuildContext context) {
