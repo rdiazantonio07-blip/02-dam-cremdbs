@@ -25,6 +25,21 @@ class _MainScreenState extends State<MainScreen> {
     return Scaffold(
       appBar: AppBar(title: Text(_titles[_selectedIndex])),
       body: _pages[_selectedIndex],
+      floatingActionButton: _selectedIndex == 0
+    ? FloatingActionButton(
+        tooltip: 'Información del directorio',
+        onPressed: () {
+          ScaffoldMessenger.of(context)
+            ..hideCurrentSnackBar()
+            ..showSnackBar(
+              const SnackBar(
+                content: Text('El directorio todavía está en preparación.'),
+              ),
+            );
+        },
+        child: const Icon(Icons.info_outline),
+      )
+    : null,
       bottomNavigationBar: BottomNavigationBar(
         currentIndex: _selectedIndex,
         onTap: (index) {
