@@ -5,9 +5,6 @@ class HomeScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: const Text('Directorio de usuarios')),
-      body: const Center(child: Text('Pantalla de inicio')),
-    );
+    return const Center(child: Text('Pantalla de inicio'));
   }
 }
